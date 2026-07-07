@@ -53,7 +53,12 @@ These can be joined to the respective main tables on the following keys: epikey,
 
 For outpatient data, we have a separate table in the raw_data layer: raw_data_opa_mitigators. This is joined to opa similarly to apc, but instead of epikey we use attendkey.
 
-In the default layer, we do this using pre-existing fields in the data itself [I don't know how this is done]
+In the default layer, we do this using pre-existing fields in the data itself.
+
+* Outpatient Consultant to Consultant Referrals: use `is_cons_cons_ref` column
+* Outpatient Followup Appointment Reduction: NOT FIRST, NO PROCEDURES - use NOT `has_procedures` column and NOT `is_first` column
+* Outpatient GP Referred First Attendance Reduction:IS FIRST AND IS GP REFERRED. use `is_gp_ref` column and `is_first` column
+* Outpatient Convert to Tele-Attendance - anything that does NOT have procedures. use NOT `has_procedures`
 
 ### ECDS
 
